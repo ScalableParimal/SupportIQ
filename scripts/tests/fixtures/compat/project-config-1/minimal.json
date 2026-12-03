@@ -1,0 +1,8 @@
+{
+  "config_version": 1,
+  "project": {
+    "name": "Demo",
+    "repository": "owner/demo",
+    "local_state_namespace": "Demo"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "schema_version": "sdlc-evidence/1",
+  "record_type": "checkpoint",
+  "record_identity": "20260101T000000Z-3f2b8c1e-4d5a-4b6c-8e7f-9a0b1c2d3e4f",
+  "work_id": "compat-feature",
+  "process": "Implementation",
+  "created_at_utc": "2026-01-01T00:00:00Z",
+  "inputs": [],
+  "records": {},
+  "payload": {
+    "sequence": "0001",
+    "last_safe_boundary": "plan step 2",
+    "unfinished_work": [
+      "step 3"
+    ],
+    "continuation_prerequisites": []
+  },
+  "attempt_id": "20260101T000000Z-3f2b8c1e-4d5a-4b6c-8e7f-9a0b1c2d3e4f"
+}

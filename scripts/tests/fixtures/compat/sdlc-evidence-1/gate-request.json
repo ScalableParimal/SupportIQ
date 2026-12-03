@@ -1,0 +1,15 @@
+{
+  "schema_version": "sdlc-evidence/1",
+  "record_type": "gate-request",
+  "record_identity": "20260101T000000Z-3f2b8c1e-4d5a-4b6c-8e7f-9a0b1c2d3e4f",
+  "work_id": "compat-feature",
+  "process": "Implementation",
+  "created_at_utc": "2026-01-01T00:00:00Z",
+  "inputs": [],
+  "records": {},
+  "payload": {
+    "gate_id": "gate-plan-approval",
+    "gate_type": "HUMAN_APPROVAL",
+    "exact_subject": "Plan compat-feature"
+  }
+}

@@ -1,0 +1,6 @@
+# SupportIQ
+SupportIQ is a learning-oriented, production-minded AI customer support portal. It combines a tenant-aware knowledge base, retrieval-augmented generation (RAG), ticket intelligence, agent assistance, lightweight workflow automation, and evaluation/operations capabilities.
+
+## SDLC framework
+
+This repository uses the governed AI-assisted SDLC framework in `docs/ai/`. To onboard a repository, start with the **Repository Onboarding** agent or run `python scripts/sdlc_onboarding.py report`. See [docs/ai/QUICKSTART.md](docs/ai/QUICKSTART.md) and [docs/ai/INSTALL.md](docs/ai/INSTALL.md). To check status or resume work, run `python scripts/sdlc_evidence.py status` or `python scripts/sdlc_evidence.py resume --work-id <work-id>`. To size the process to the change, run `python scripts/sdlc_policy.py classify --git-diff <base>` and confirm the proposed execution profile. To see the lifecycle from your current stage through release and production operation, run `python scripts/sdlc_policy.py entry --type <NEW_PRODUCT|CHANGE|OPERATIONAL_INCIDENT|RETIREMENT> --profile <profile>`. Framework versions and upgrades are listed in [docs/ai/CHANGELOG.md](docs/ai/CHANGELOG.md); each Work ID keeps the framework version it started with, so upgrades never disturb work in progress (`python scripts/sdlc_upgrade.py plan --candidate <path>`).

@@ -1,0 +1,52 @@
+# SDLC framework checks (SDLC_TRACEABILITY_AND_CHANGE_CONTROL.md §46.6).
+# Advisory: results inform the framework upgrade route; they never approve, verify, adopt or block product work.
+name: SDLC framework checks
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - "docs/ai/**"
+      - ".github/agents/**"
+      - ".github/skills/**"
+      - "scripts/**"
+      - ".github/workflows/sdlc-framework-checks.yml"
+  push:
+    paths:
+      - "docs/ai/**"
+      - ".github/agents/**"
+      - ".github/skills/**"
+      - "scripts/**"
+      - ".github/workflows/sdlc-framework-checks.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  framework-checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+      - name: Unit tests
+        continue-on-error: true
+        env:
+          SDLC_GOVERNANCE_TEST_ROOT: ${{ runner.temp }}/sdlc-gov-fixtures
+        run: |
+          mkdir -p "$SDLC_GOVERNANCE_TEST_ROOT"
+          git config --global user.name "sdlc-checks"
+          git config --global user.email "sdlc-checks@example.invalid"
+          python -B -m unittest $(python -c "import json; m=json.load(open('docs/ai/FRAMEWORK_MANIFEST.json', encoding='utf-8')); print(' '.join(f['path'][:-3].replace('/', '.') for f in m['files'] if f['path'].startswith('scripts/tests/test_') and f['path'].endswith('.py')))")
+      - name: Policy validation
+        continue-on-error: true
+        run: python -B scripts/sdlc_policy.py validate
+      - name: Governance regression
+        continue-on-error: true
+        run: python -B scripts/sdlc_regression.py run >> "$GITHUB_STEP_SUMMARY"
+      - name: Record and configuration compatibility
+        continue-on-error: true
+        run: python -B scripts/sdlc_upgrade.py check

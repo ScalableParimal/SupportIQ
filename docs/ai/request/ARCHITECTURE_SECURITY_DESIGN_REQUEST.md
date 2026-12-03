@@ -1,0 +1,16 @@
+Read and follow `docs/ai/prompts/ARCHITECTURE_SECURITY_DESIGN_PROMPT.md`.
+
+Work ID: [existing canonical Work ID]
+Entry type and profile: [NEW_PRODUCT / CHANGE; STANDARD / STREAMLINED; Human decision record]
+Actor role: [ASD CREATOR / INDEPENDENT ASD VERIFIER]
+Stage-start: [explicit human stage-start or Process Initiation Approval record for this exact invocation]
+Current approved Requirement: [identity, version, SHA-256, approval evidence]
+Security and Privacy Screening: [NONE / LIGHT / FULL; Requirement Analysis reference]
+asd-required basis: [new product / architecture or trust-boundary change / FULL screening]
+Existing architecture baseline and ADRs: [paths and SHA-256, or NONE]
+Adopted product persistence root: [identity and adoption evidence]
+Creator output: [design identity and SHA-256; architecture-decision-required assessment]
+Verifier output: [report identity; exact design fingerprints inspected]
+Human Architecture Decision Approval: [attributable decision record, accepted residual risks; or NOT REQUIRED / PENDING]
+Result: [DESIGN READY FOR VERIFICATION / SKIPPED - CONDITION FALSE / PASS / FINDINGS / CANNOT COMPLETE]
+Limitations and next permitted process: [state explicitly]

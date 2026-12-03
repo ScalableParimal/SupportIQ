@@ -1,0 +1,17 @@
+Read and follow `docs/ai/prompts/RELEASE_DEPLOYMENT_PROMPT.md`.
+
+Work IDs: [canonical Work IDs included in the release]
+Actor role and process: [CREATOR: release-readiness / deployment / production-deployment / rollback; or INDEPENDENT VERIFIER: release-readiness-verification / deployment-verification / production-deployment-verification / rollback-verification]
+Stage-start: [explicit human stage-start or Process Initiation Approval record for this exact invocation]
+Release decision: [release-required, or Human NO RELEASE NEEDED record]
+Human Acceptance and commits: [per Work ID]
+Release candidate: [commit, build or artifact identity, SHA-256]
+Environments: [from docs/ai/config/sdlc-project.json, or stated release target]
+Target environment for this process: [name and kind]
+Executor authorization: [attributable Human record naming environment, candidate, commands, window and executor; or HUMAN EXECUTES]
+Human Release Approval: [record; or PENDING]
+Production Deployment Authorization: [record, including rollback-plan authorization or its withholding; or PENDING / NOT APPLICABLE]
+Adopted product persistence root: [identity and adoption evidence]
+Prior outputs: [assessment, deployment and verification report identities]
+Result: [READY FOR VERIFICATION / PREPARED - AWAITING HUMAN EXECUTION / DEPLOYED - PENDING VERIFICATION / ROLLED BACK - PENDING VERIFICATION / PASS / FINDINGS / ROLLBACK REQUIRED / CANNOT COMPLETE]
+Limitations and next permitted process: [state explicitly]

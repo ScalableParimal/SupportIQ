@@ -1,0 +1,22 @@
+{
+  "schema_version": "sdlc-evidence/1",
+  "record_type": "evidence",
+  "record_identity": "20260101T000000Z-3f2b8c1e-4d5a-4b6c-8e7f-9a0b1c2d3e4f",
+  "work_id": "compat-feature",
+  "process": "Framework Improvement Feedback",
+  "created_at_utc": "2026-01-01T00:00:00Z",
+  "inputs": [],
+  "records": {},
+  "payload": {
+    "kind": "framework-improvement-proposal",
+    "summary": "Shorter checkpoint text",
+    "problem": "Checkpoints repeat the plan.",
+    "proposal": "Reference the plan instead.",
+    "affected_paths": [
+      "docs/ai/guidelines/IMPLEMENTATION_GUIDELINE.md"
+    ],
+    "source": "post-release review"
+  },
+  "attempt_id": "20260101T000000Z-3f2b8c1e-4d5a-4b6c-8e7f-9a0b1c2d3e4f",
+  "inputs_reason": "compatibility fixture"
+}

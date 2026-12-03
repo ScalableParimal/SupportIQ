@@ -1,0 +1,25 @@
+{
+  "config_version": 1,
+  "project": {
+    "name": "Demo",
+    "repository": "owner/demo",
+    "local_state_namespace": "Demo"
+  },
+  "requirements": {
+    "source_directory": "docs\\requirement"
+  },
+  "environments": [
+    {
+      "name": "test",
+      "kind": "non-production"
+    },
+    {
+      "name": "prod",
+      "kind": "production"
+    }
+  ],
+  "framework": {
+    "version": "2.4.0",
+    "manifest_sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+  }
+}

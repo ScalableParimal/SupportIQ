@@ -1,0 +1,681 @@
+{
+  "schema": "sdlc-framework-manifest/1",
+  "framework_version": "3.1.0",
+  "compatibility": {
+    "class": "MINOR",
+    "upgrade_from": "3.0.0",
+    "breaking_changes": [],
+    "supported_schemas": {
+      "framework-manifest": [
+        "sdlc-framework-manifest/1"
+      ],
+      "project-config": [
+        1
+      ],
+      "sdlc-policy": [
+        "sdlc-policy/2"
+      ],
+      "sdlc-evidence": [
+        "sdlc-evidence/1"
+      ],
+      "governance-records": [
+        "sdlc-governance/2"
+      ]
+    },
+    "window": "current-and-previous-major"
+  },
+  "files": [
+    {
+      "path": ".github/agents/architecture-security-design-verification.agent.md",
+      "sha256": "382c3d4f51718001a6691e926122ad6eef4765b1fdae875e4c6e90f27d36f350"
+    },
+    {
+      "path": ".github/agents/architecture-security-design.agent.md",
+      "sha256": "36670bce369f832f2000b36d3d203f248ce95793d72f61db2d95b78365f3e2b3"
+    },
+    {
+      "path": ".github/agents/corrective-change-decision.agent.md",
+      "sha256": "b19867d0e6960d1f6b2d65fe38699e9b960d89acc697b79dbabb76686ebb65ca"
+    },
+    {
+      "path": ".github/agents/finding-investigation.agent.md",
+      "sha256": "6a0a0d56d3d59bc0e968a363bffc004ee513f078e5bdd8e5d29a332d87742909"
+    },
+    {
+      "path": ".github/agents/framework-direct-edit.agent.md",
+      "sha256": "7e9ea65720de51686cab3595208423e626da4af9bbca1739a19b4a8dd21ed7fe"
+    },
+    {
+      "path": ".github/agents/governance-amendment-application.agent.md",
+      "sha256": "f9e76a0061a85d3ddcf7ba3ad0baf62a67d6c05b7f1e4db0efdf4e4bd55bb06d"
+    },
+    {
+      "path": ".github/agents/implementation-plan-verification.agent.md",
+      "sha256": "9f3960fa0e7e159da0823e4cd03067cf6cc64c2e7fefbcad08d697663ffcf844"
+    },
+    {
+      "path": ".github/agents/implementation-planning.agent.md",
+      "sha256": "e0538a535ff4d6506dcd350a646becbd090015c3f721d28d545976b17db78cd6"
+    },
+    {
+      "path": ".github/agents/implementation-review.agent.md",
+      "sha256": "36e3e29521b0605bdbb76bc1fa90d053e596dfbd27cf76085e0cbdbb0c162297"
+    },
+    {
+      "path": ".github/agents/implementation-verification.agent.md",
+      "sha256": "52bf4ab894920110dd5219d9233ef91f8ed384deb833559c96ef064b8be65994"
+    },
+    {
+      "path": ".github/agents/implementation.agent.md",
+      "sha256": "0db61a40276ec947cac483da68006805cc482179cb7e2009df237e267640e7ec"
+    },
+    {
+      "path": ".github/agents/independent-governance-review.agent.md",
+      "sha256": "1cd8ccc4a96efa64d4aa3b64dddb2874f2337a45301b6b953033fc9016a9812e"
+    },
+    {
+      "path": ".github/agents/independent-governance-verification.agent.md",
+      "sha256": "142128155647c18f0544b21fcb8d7086a3e63bc81bbb131eb03982d7743f4207"
+    },
+    {
+      "path": ".github/agents/portability-assessment.agent.md",
+      "sha256": "5fb6f0f8c8331ca88a925a2192eb8d07319e62d83bf84926ba232d67483fbd26"
+    },
+    {
+      "path": ".github/agents/production-operations-verification.agent.md",
+      "sha256": "45d8480ca22ed7bb444cddfa4bf5d152b9439e8395c23779466335c098ffbdd9"
+    },
+    {
+      "path": ".github/agents/production-operations.agent.md",
+      "sha256": "aec5980beaabe6fb637dff4f64235876617cf950719fef4390317a662f9893bd"
+    },
+    {
+      "path": ".github/agents/project-instructions-setup.agent.md",
+      "sha256": "642a69577400201edfee10ba1e4c61b100f2ca3c5b3ff50a6896be29fadf9b90"
+    },
+    {
+      "path": ".github/agents/release-deployment-verification.agent.md",
+      "sha256": "7bafd487a0e3dbfdb36138af2bc8c743c0ce9e4653170ec66b85a997a6a96dd0"
+    },
+    {
+      "path": ".github/agents/release-deployment.agent.md",
+      "sha256": "7461c66df5b6457c38d0ad9d192c104f01681390c17354ed5d34ffc603f60234"
+    },
+    {
+      "path": ".github/agents/repository-baseline-setup.agent.md",
+      "sha256": "6b1eed17cd1cf675111163633fecb24a2345f04f240991d3c0de8a2b56595bd5"
+    },
+    {
+      "path": ".github/agents/repository-onboarding.agent.md",
+      "sha256": "32dde2fad138f159dbfc252a25b18537911be000164dbf20503b7dbff03e6064"
+    },
+    {
+      "path": ".github/agents/requirement-analysis-verification.agent.md",
+      "sha256": "f108557731314bf0211ffe149babbb89322db5f832c19b3cdc37989327702e38"
+    },
+    {
+      "path": ".github/agents/requirement-analysis.agent.md",
+      "sha256": "4f116f2994ce1bba91b8bf1a7df86426e7a5355a783245d9472b41acd709c3b0"
+    },
+    {
+      "path": ".github/agents/sdlc-governance-audit.agent.md",
+      "sha256": "66e669a820290d99c398e932f3dfa8848740c26b6abfd07e2294b36116197488"
+    },
+    {
+      "path": ".github/agents/sdlc-governance-remediation.agent.md",
+      "sha256": "e05f3007fecdde24ecfb0c352f175a9a4288fd672bbdb7bafadd80525ea0db77"
+    },
+    {
+      "path": ".github/agents/sdlc-process-orchestrator.agent.md",
+      "sha256": "e1e668f4e6640bfdd5ac0f2fac4992299a0a5afcb5140675527d2d2b51f6a7b1"
+    },
+    {
+      "path": ".github/agents/ui-prototyping-creator.agent.md",
+      "sha256": "7e313c2ba49a8f720b715d09c17d938c9fecae45349d16e0584d734cbde132d1"
+    },
+    {
+      "path": ".github/agents/ui-prototyping-verification.agent.md",
+      "sha256": "fc1f9b2ac2bc8b0391d03638b821c5680140aae007d9b8799c2d28d35574231a"
+    },
+    {
+      "path": ".github/instructions/framework-maintenance.instructions.md",
+      "sha256": "ca2372909d6dc2a7ab35bd6e48eaeb7478848f086d4702011f0781b8029ccf51"
+    },
+    {
+      "path": ".github/skills/architecture-security-design-verification/SKILL.md",
+      "sha256": "21318b6935437a3372345794e2f7a0c7fd6086b649258c8eee760876dccd9d34"
+    },
+    {
+      "path": ".github/skills/architecture-security-design/SKILL.md",
+      "sha256": "93ed77385a6e2ccbb6e3f787e3c1e3e27fb16d9c4c56582fdf8883e2aecb41ae"
+    },
+    {
+      "path": ".github/skills/corrective-change-decision/SKILL.md",
+      "sha256": "67302fab7ca9d2289aff6a84a315881c05dde46f6ce6c7bab52d75b70755ac4b"
+    },
+    {
+      "path": ".github/skills/finding-investigation/SKILL.md",
+      "sha256": "e2b61a2101608d91d2795b3ff784191fce4bad60185a47123faf5a3ee6e2761a"
+    },
+    {
+      "path": ".github/skills/framework-direct-edit/SKILL.md",
+      "sha256": "496fb410fdff6b4697df368844a9c8146c970f36364ccddda0b54293f7c2d122"
+    },
+    {
+      "path": ".github/skills/governance-amendment-application/SKILL.md",
+      "sha256": "ed1ffd1eda5582591fcd471c11b13b7421db7b2c23d62b04cbbeabd6d099ec50"
+    },
+    {
+      "path": ".github/skills/implementation-plan-verification/SKILL.md",
+      "sha256": "24841b728edeacadf8d2e0ef3972c0a903525c6e5e115879cab072a86b7886d8"
+    },
+    {
+      "path": ".github/skills/implementation-planning/SKILL.md",
+      "sha256": "caea43f48b1332ea976213efd18b00c391aaa2a3ed5752fa845ac02b2d919182"
+    },
+    {
+      "path": ".github/skills/implementation-review/SKILL.md",
+      "sha256": "e784a7c0590e9e82d4380009f4002cc81cb8ee9d61bb59f11de27aa6751fcc5b"
+    },
+    {
+      "path": ".github/skills/implementation-verification/SKILL.md",
+      "sha256": "d14b5ee878f461f2edbe4aa3a99630781f1232f44f53f7f6ac0f3783ca63590e"
+    },
+    {
+      "path": ".github/skills/implementation/SKILL.md",
+      "sha256": "d24092237c7ad0d52a454037c79cfaf9d20062c41fbb194d454584701805d0e3"
+    },
+    {
+      "path": ".github/skills/independent-governance-review/SKILL.md",
+      "sha256": "01370dadae774932539f8a724ed12e46daaf5a58740fd33ece9899adaac9f8d0"
+    },
+    {
+      "path": ".github/skills/independent-governance-verification/SKILL.md",
+      "sha256": "1ff9bb02174d268e9f22b695898eaf7de773f344623e9e33bd1070c2e1e0492b"
+    },
+    {
+      "path": ".github/skills/portability-assessment/SKILL.md",
+      "sha256": "2917d97a7f6500764efeddc8b8952d432b612e40cb4767762b8a2b74f0b5e0c6"
+    },
+    {
+      "path": ".github/skills/production-operations-verification/SKILL.md",
+      "sha256": "c57e67f5a8e955cfa8a8a94e52c12f92534d2214384ae84d3ef9bde836f35963"
+    },
+    {
+      "path": ".github/skills/production-operations/SKILL.md",
+      "sha256": "de9a1d660acc960dde713281c7fbe3fe57c99c4bf8157cc57b9f233527668b24"
+    },
+    {
+      "path": ".github/skills/project-instructions-setup/SKILL.md",
+      "sha256": "b930bdd7dfe15389acd9cf7745c88697951bbaa609a7dc7d21ada55ebae69104"
+    },
+    {
+      "path": ".github/skills/release-deployment-verification/SKILL.md",
+      "sha256": "2ac258b19e6751682b6b277216d817e16d264de6bec2487d9a900b6870da2f45"
+    },
+    {
+      "path": ".github/skills/release-deployment/SKILL.md",
+      "sha256": "05831cf295682246f90e65d641cfe21995edf5f6988219eff0a7f98246ea35af"
+    },
+    {
+      "path": ".github/skills/repository-baseline-setup/SKILL.md",
+      "sha256": "f3ef5a24757dda375e6a82f8d0922012d05649ce9de3503afcb1bffc0eccf173"
+    },
+    {
+      "path": ".github/skills/repository-onboarding/SKILL.md",
+      "sha256": "60376a94e9acad049361606f4dfcef72382fb46abaa6a65c38cadeac8dfcf42c"
+    },
+    {
+      "path": ".github/skills/requirement-analysis-verification/SKILL.md",
+      "sha256": "6f5c00b07e00f2a2b6f6a547e61020ed7c9f6abf6850ed76f7699598de2b9343"
+    },
+    {
+      "path": ".github/skills/requirement-analysis/SKILL.md",
+      "sha256": "545ef38e33068662f9b091e0e7f1292001d226eb74d977f828e482d2236fa427"
+    },
+    {
+      "path": ".github/skills/requirement-update/SKILL.md",
+      "sha256": "19c9293ebadbac19e6d86f27d59315137bbb5b997b61aa8d28e43be26edef581"
+    },
+    {
+      "path": ".github/skills/sdlc-governance-audit/SKILL.md",
+      "sha256": "a4c477eab8f5e06d08eeebd347cbda9af238a03fefd277e697f3159270cab33b"
+    },
+    {
+      "path": ".github/skills/ui-prototyping-creator/SKILL.md",
+      "sha256": "316ebd723df33fd52a5097c7cb36fb225b63e4f0571f8d4775897ad383f8c087"
+    },
+    {
+      "path": ".github/skills/ui-prototyping-verification/SKILL.md",
+      "sha256": "93969114d2f7f8af442664abd90401a3e3ad49cfed08937c677ef81e08ed368d"
+    },
+    {
+      "path": ".github/workflows/sdlc-framework-checks.yml",
+      "sha256": "1bab207add45765dda0a46f3379b9815c3b82f9a421834a5d5ad5953538a6578"
+    },
+    {
+      "path": "docs/ai/CHANGELOG.md",
+      "sha256": "f44c3909a212bc15c86b4b6292cd88f5e76f960f6a1fc175817c671f899b157a"
+    },
+    {
+      "path": "docs/ai/INSTALL.md",
+      "sha256": "5efc435a4fb17cd91acd5abc07a10ffd2526b41b03174ec9fe477c1c727c2bb5"
+    },
+    {
+      "path": "docs/ai/QUICKSTART.md",
+      "sha256": "60b46aafdb0e625d6a37a006ab7a600c00a81be9a7d0789b9d0a319ff5d5e9c8"
+    },
+    {
+      "path": "docs/ai/config/sdlc-project.template.json",
+      "sha256": "8ea9e9c4de7ec97e7e96bf726dcdaf1ddcce657c5e793e2b2707041b4df19cf4"
+    },
+    {
+      "path": "docs/ai/contracts/GOVERNANCE_RECORDS_V2.md",
+      "sha256": "84828faef1d875192b589bcdec8d092cd72465ccbf68e4a047016f9ed669cef8"
+    },
+    {
+      "path": "docs/ai/contracts/SDLC_EVIDENCE_V1.md",
+      "sha256": "51c0077f744627205b766bf4749eb7c74c7b586c4ef78a62b3dfa9d63977723e"
+    },
+    {
+      "path": "docs/ai/guidelines/ARCHITECTURE_SECURITY_DESIGN_GUIDELINES.md",
+      "sha256": "c9e4ebbbe1656ed818160312370a8cb82f1b43a519ec122f88d5743d0a0e9aae"
+    },
+    {
+      "path": "docs/ai/guidelines/CORRECTIVE_CHANGE_GUIDELINES.md",
+      "sha256": "74bd80b08de334df923c1bc420b9d81d66692ba73d7d45bc1f21f0c7de31267c"
+    },
+    {
+      "path": "docs/ai/guidelines/FINDING_INVESTIGATION_GUIDELINES.md",
+      "sha256": "a5a91367cc76ac3b1e6b6968d74e589f6d948b3b0b7b0abb46c9120fda7acbda"
+    },
+    {
+      "path": "docs/ai/guidelines/FRAMEWORK_DIRECT_EDIT_GUIDELINES.md",
+      "sha256": "a3a939a79f80fc704ea87ceb95e572998988108abf33d2f2aed4c54185870c1a"
+    },
+    {
+      "path": "docs/ai/guidelines/GOVERNANCE_AMENDMENT_APPLICATION_GUIDELINES.md",
+      "sha256": "e0c333717eae3990b6b330adef44b3d49559f36f756ae490bc73972f45cddea8"
+    },
+    {
+      "path": "docs/ai/guidelines/IMPLEMENTATION_GUIDELINES.md",
+      "sha256": "e7f0725cd0a1d68df1bc6df36d1421a683b4663886fc245b747d8365c520fd57"
+    },
+    {
+      "path": "docs/ai/guidelines/IMPLEMENTATION_PLANNING_GUIDELINES.md",
+      "sha256": "5734ab57c7f782444707f34d580dfbdf7777d5fdfd9b2685b67c569a2b01985a"
+    },
+    {
+      "path": "docs/ai/guidelines/IMPLEMENTATION_PLAN_VERIFICATION_GUIDELINES.md",
+      "sha256": "98f1e8ec82d70081132e7831975f1e51d477e064a6b27deeea78f0b41ff860ae"
+    },
+    {
+      "path": "docs/ai/guidelines/IMPLEMENTATION_REVIEW_GUIDELINES.md",
+      "sha256": "de831476aafa84209616a0b64fe41b074b6cf6e3c8203f216c67a71672b24ce2"
+    },
+    {
+      "path": "docs/ai/guidelines/IMPLEMENTATION_VERIFICATION_GUIDELINES.md",
+      "sha256": "f26b0c8474cee8dde9964f48202f44d19c1b4ced9b031f37115ffefd58b9c12b"
+    },
+    {
+      "path": "docs/ai/guidelines/INDEPENDENT_GOVERNANCE_REVIEW_GUIDELINES.md",
+      "sha256": "7a9a69d2bdd241b1d36bf0a1b4d095335c4ab154231e7f17f23e15fc1276ec03"
+    },
+    {
+      "path": "docs/ai/guidelines/INDEPENDENT_GOVERNANCE_VERIFICATION_GUIDELINES.md",
+      "sha256": "bee1e91c24fb8c97f78f105fdd219c5c29e0a88f853cf30e351f5175d004a34c"
+    },
+    {
+      "path": "docs/ai/guidelines/PORTABILITY_ASSESSMENT_GUIDELINES.md",
+      "sha256": "81d7f5c258701493d349ca7b88716517e98b1d349e2f26c211805f755e6fd406"
+    },
+    {
+      "path": "docs/ai/guidelines/PRODUCTION_OPERATIONS_GUIDELINES.md",
+      "sha256": "bc4975bf9bdbed197937d1ab1294904e4569b6a6a6d1f8a3d5fff6f6b2ca97df"
+    },
+    {
+      "path": "docs/ai/guidelines/PROJECT_INSTRUCTIONS_SETUP_GUIDELINES.md",
+      "sha256": "7b4fcecd13631af491c2d762187068a3a4e0e20ae635d22c70b7b0da161444d5"
+    },
+    {
+      "path": "docs/ai/guidelines/RELEASE_DEPLOYMENT_GUIDELINES.md",
+      "sha256": "f0c7d8994786170366afc7567bb000ebf6bf9e1914496e0ae63de8ce3a6aac3f"
+    },
+    {
+      "path": "docs/ai/guidelines/REPOSITORY_BASELINE_SETUP_GUIDELINES.md",
+      "sha256": "4d1fef5f4f1fd88abeecd9c64d142924bef4d52fac00f00c480970e24388914f"
+    },
+    {
+      "path": "docs/ai/guidelines/REPOSITORY_ONBOARDING_GUIDELINES.md",
+      "sha256": "60f2923ec6259dcd2986080b1cc18e2529157152e3f2c4bf41e20a2541132cb9"
+    },
+    {
+      "path": "docs/ai/guidelines/REQUIREMENT_ANALYSIS_GUIDELINES.md",
+      "sha256": "ae034136aaa8620199413ac046f7514c2eea1fd285d4bb20b34def907923a2c8"
+    },
+    {
+      "path": "docs/ai/guidelines/REQUIREMENT_ANALYSIS_VERIFICATION_GUIDELINES.md",
+      "sha256": "91dcb49673fc55da5ef389b31cb592cfb844a68cd9ff61d843d2dcc6fbaf9297"
+    },
+    {
+      "path": "docs/ai/guidelines/REQUIREMENT_UPDATE_GUIDELINES.md",
+      "sha256": "cb5552f5f1a1ef36718daa94c0f265196e662c9a1e3e98ed7e37db7beadca2cd"
+    },
+    {
+      "path": "docs/ai/guidelines/UI_PROTOTYPING_GUIDELINES.md",
+      "sha256": "8d06901c40b33d66b14ea75527ffbfcc3c32ab0786c1f6a6c0d618e67a5acdb8"
+    },
+    {
+      "path": "docs/ai/orchestrator/ORCHESTRATOR_FINDINGS_AND_RECORDS.md",
+      "sha256": "0ca14a9e72d2de1e165b2539a2a6a50e3bef599324376d0abd762c85361affa6"
+    },
+    {
+      "path": "docs/ai/orchestrator/ORCHESTRATOR_GATES_AND_SCENARIOS.md",
+      "sha256": "043416187bc5ad84547755ebd4e5523234fc9403d06c32034bc7801df0865eb2"
+    },
+    {
+      "path": "docs/ai/orchestrator/ORCHESTRATOR_HANDOFF_AND_REENTRY.md",
+      "sha256": "32499dfed201515ee35c9c774cd21e1908eebc98e0da8d4103b6fe01d0337b0a"
+    },
+    {
+      "path": "docs/ai/orchestrator/ORCHESTRATOR_RELEASE_AND_OPERATIONS.md",
+      "sha256": "75896b2783d558d54a1c44b6895ba1fa07ec084b6a184f9ebc8c0647a87f453d"
+    },
+    {
+      "path": "docs/ai/orchestrator/ORCHESTRATOR_STATE_AND_TRANSITIONS.md",
+      "sha256": "f2cb3b30b797e00b51b3b2030ef88903c0992a17ce3dcf7638154725287d61ea"
+    },
+    {
+      "path": "docs/ai/policy/sdlc-policy.json",
+      "sha256": "c2cde634dda504b3ad0270ab64730e3164f432e8332cea9c90d22f03781e0b0f"
+    },
+    {
+      "path": "docs/ai/prompts/ARCHITECTURE_SECURITY_DESIGN_PROMPT.md",
+      "sha256": "6e242b58172b0e3d898cec250e137a2f417516151565cfa450f51c70060c03fe"
+    },
+    {
+      "path": "docs/ai/prompts/CORRECTIVE_CHANGE_PROMPT.md",
+      "sha256": "ec8c994d4b5e27cf315557ee732fd98a8907f339deeb6a8bb2b1abd65e2122b1"
+    },
+    {
+      "path": "docs/ai/prompts/FINDING_INVESTIGATION_PROMPT.md",
+      "sha256": "e46ef347af685aad6c22c9ef15ba8354ee55cfb84ffc7c53029687afebe5ec8c"
+    },
+    {
+      "path": "docs/ai/prompts/FRAMEWORK_DIRECT_EDIT_PROMPT.md",
+      "sha256": "6d65d40fd1a1ab9ad8f6dc6d8463cbd2c3bc663a70616ff3be0265d8192ca1e8"
+    },
+    {
+      "path": "docs/ai/prompts/GOVERNANCE_AMENDMENT_APPLICATION_PROMPT.md",
+      "sha256": "a79dc98df3842e42a11e02f4d9fabfec0d2c6ec5a160aeca171ee78c7542a80d"
+    },
+    {
+      "path": "docs/ai/prompts/IMPLEMENTATION_PLANNING_PROMPT.md",
+      "sha256": "dbb3d8f6897eb5a3bc021dabf887b0f9e02fb55553391eb4823cdea78dbf35b3"
+    },
+    {
+      "path": "docs/ai/prompts/IMPLEMENTATION_PLAN_VERIFICATION_PROMPT.md",
+      "sha256": "f8785265fd1a14f860db630ee173a733eba09373dc36cd571431aa0743d11ef0"
+    },
+    {
+      "path": "docs/ai/prompts/IMPLEMENTATION_PROMPT.md",
+      "sha256": "fb809fac13e1b7e84f635e7ddc0c30948203d171155cbe8c012b936157dc9f8c"
+    },
+    {
+      "path": "docs/ai/prompts/IMPLEMENTATION_REVIEW_PROMPT.md",
+      "sha256": "d49e620b5f29dd207a8c08410a6a12ecf9cf472b25a86ff3a53b369642a372b4"
+    },
+    {
+      "path": "docs/ai/prompts/IMPLEMENTATION_VERIFICATION_PROMPT.md",
+      "sha256": "9cd7df5f2febb62cc98016e1868affc182bed5967e11be826b3af079e38874ad"
+    },
+    {
+      "path": "docs/ai/prompts/INDEPENDENT_GOVERNANCE_REVIEW_PROMPT.md",
+      "sha256": "9d01635fabc7aab12a2c16f7c7c17e8b185e4ca4e87193e5e38808231cf5cc08"
+    },
+    {
+      "path": "docs/ai/prompts/INDEPENDENT_GOVERNANCE_VERIFICATION_PROMPT.md",
+      "sha256": "761f9e5ddcf4ddb50544ac394e2181ae40cc0bda91cbbd8ccfaf595c1ad5e0f6"
+    },
+    {
+      "path": "docs/ai/prompts/PORTABILITY_ASSESSMENT_PROMPT.md",
+      "sha256": "41030c343d221de8ca7c60f6793a74cdb8859ca481206168e1f5b7a8ccac6d5c"
+    },
+    {
+      "path": "docs/ai/prompts/PRODUCTION_OPERATIONS_PROMPT.md",
+      "sha256": "41cea1008e0c17576a5ee0aa3b89d8c1713f67bc2e947fefa8fe5300936f96d2"
+    },
+    {
+      "path": "docs/ai/prompts/PROJECT_INSTRUCTIONS_SETUP_PROMPT.md",
+      "sha256": "3d411b8a663d58c00e7e04628694d3e0646de1310d68e838b686ded72350da54"
+    },
+    {
+      "path": "docs/ai/prompts/RELEASE_DEPLOYMENT_PROMPT.md",
+      "sha256": "52729d07fcd57eb59188e0cc57f6c828ca4058d62d6e54030c34cd3df6d18269"
+    },
+    {
+      "path": "docs/ai/prompts/REPOSITORY_BASELINE_SETUP_PROMPT.md",
+      "sha256": "f6756b4e005ca78e37eaaa4d53a4390ce1657a51560b5debc60f5a7d3a42ab62"
+    },
+    {
+      "path": "docs/ai/prompts/REPOSITORY_ONBOARDING_PROMPT.md",
+      "sha256": "60816c9598947b85dab9b9ff37f63a0a503fea6b5b468778211cc6e594b87582"
+    },
+    {
+      "path": "docs/ai/prompts/REQUIREMENT_ANALYSIS_PROMPT.md",
+      "sha256": "d9035dea312e6be12d0a863ec24f4a6385382d65d885431df3696e60b78cb14c"
+    },
+    {
+      "path": "docs/ai/prompts/REQUIREMENT_ANALYSIS_VERIFICATION_PROMPT.md",
+      "sha256": "aadd7cdbc722fe5f6d6a21f1988e35817288daaae0f12bfd61bc4b38058339c2"
+    },
+    {
+      "path": "docs/ai/prompts/REQUIREMENT_UPDATE_PROMPT.md",
+      "sha256": "2ae3a6cfa69bf202914f5730b819aeb93b78628278f5d61f949575971c851594"
+    },
+    {
+      "path": "docs/ai/prompts/UI_PROTOTYPING_PROMPT.md",
+      "sha256": "03509220e9f3a8fc251981e441923255aeebcdc5935a2b2c8ba7dcdd1dd9ce62"
+    },
+    {
+      "path": "docs/ai/request/ARCHITECTURE_SECURITY_DESIGN_REQUEST.md",
+      "sha256": "2c400ab075cf8612613fd70aaefb284ee6b2c1223c34ebcc314429186614eeca"
+    },
+    {
+      "path": "docs/ai/request/CORRECTIVE_CHANGE_REQUEST.md",
+      "sha256": "b8b58d5a27c0d0189305b3dd7e2b189bf6cb51f4574399f00ea8289f78eccab0"
+    },
+    {
+      "path": "docs/ai/request/FINDING_INVESTIGATION_REQUEST.md",
+      "sha256": "7dac999ad67aace3fc8d9f5ee5481fe3a540ca6f342eb58a7eef1910c2f4bdad"
+    },
+    {
+      "path": "docs/ai/request/FRAMEWORK_DIRECT_EDIT_REQUEST.md",
+      "sha256": "8b0d4975647964283f7f8579526f81c428c5d468684a16df1914d3d6d860cb78"
+    },
+    {
+      "path": "docs/ai/request/GOVERNANCE_AMENDMENT_APPLICATION_REQUEST.md",
+      "sha256": "b5e9cfa11e129a7be3feadd26105e4655b9e6c001230b0ff63b262297e661000"
+    },
+    {
+      "path": "docs/ai/request/IMPLEMENTATION_PLANNING_REQUEST.md",
+      "sha256": "b7e8e498d3d656ba0e71ca692341822f1c2c089bef289012535371ef56e1c2c2"
+    },
+    {
+      "path": "docs/ai/request/IMPLEMENTATION_PLAN_VERIFICATION_REQUEST.md",
+      "sha256": "0781df7e412e64abcf969554824bfead3f962a38da5a083f2393d7712b09f644"
+    },
+    {
+      "path": "docs/ai/request/IMPLEMENTATION_REQUEST.md",
+      "sha256": "cbf11b6b4b204de6454f471f3a754d704b76e20c307b9367ddbd586649697e19"
+    },
+    {
+      "path": "docs/ai/request/IMPLEMENTATION_REVIEW_REQUEST.md",
+      "sha256": "9119c73e47d0c5d8d3eeb113a80c800f3c5227082394b58ebf98aa951d8b5eec"
+    },
+    {
+      "path": "docs/ai/request/IMPLEMENTATION_VERIFICATION_REQUEST.md",
+      "sha256": "b4a1b8c8920281863780c61220b472bb37d0eb1234c6c8e134ed2d9f56529b87"
+    },
+    {
+      "path": "docs/ai/request/INDEPENDENT_GOVERNANCE_REVIEW_REQUEST.md",
+      "sha256": "3dd6feba3cb1b3d30e6b590c27bf590e2f95a27aad078028405b5c38702814c9"
+    },
+    {
+      "path": "docs/ai/request/INDEPENDENT_GOVERNANCE_VERIFICATION_REQUEST.md",
+      "sha256": "3d12578c5cf18719f151f82ccda70c09bfe58a00a340a3c9bd0d10a34777c662"
+    },
+    {
+      "path": "docs/ai/request/PORTABILITY_ASSESSMENT_REQUEST.md",
+      "sha256": "90ef44c4c1681a8a32009d4c6130e11aead5b8cb6eb9ed3954506aa6fa683eb1"
+    },
+    {
+      "path": "docs/ai/request/PRODUCTION_OPERATIONS_REQUEST.md",
+      "sha256": "714ff9e74df06fe0ac4c82e97aea975be97925ab7e27931a0d47cc5f9409ff4c"
+    },
+    {
+      "path": "docs/ai/request/PROJECT_INSTRUCTIONS_SETUP_REQUEST.md",
+      "sha256": "269b58c0582edb7a8f56c5ac174ae6e18b96cfc83164002ff6ef95296fb52057"
+    },
+    {
+      "path": "docs/ai/request/RELEASE_DEPLOYMENT_REQUEST.md",
+      "sha256": "cbfc7d863b1049bc06e7d086738794b0094b5b193b903dfa1795627ccfd2fbc1"
+    },
+    {
+      "path": "docs/ai/request/REPOSITORY_BASELINE_SETUP_REQUEST.md",
+      "sha256": "af605d2d1ff10781900c3c3998eeb71b31db330929d40cc23a408d051f7e1f09"
+    },
+    {
+      "path": "docs/ai/request/REPOSITORY_ONBOARDING_REQUEST.md",
+      "sha256": "ec5935c18e05bc4055a21775ca10c7f3715b54eca7d31b1e160d122800bc0c80"
+    },
+    {
+      "path": "docs/ai/request/REQUIREMENT_ANALYSIS_REQUEST.md",
+      "sha256": "9525a817ae38e4d38d67813877787be13fc13bd6db06565248a48ea1a5acbd15"
+    },
+    {
+      "path": "docs/ai/request/REQUIREMENT_ANALYSIS_VERIFICATION_REQUEST.md",
+      "sha256": "d65a73789f29face1bfc064ab54dac72d2ac7d4ef6e57f173a876fe6b2ea629f"
+    },
+    {
+      "path": "docs/ai/request/REQUIREMENT_UPDATE_REQUEST.md",
+      "sha256": "86fe3f213270c37c0a3c8368d8c6037746816724aba35774d20cf99cb10a6532"
+    },
+    {
+      "path": "docs/ai/request/UI_PROTOTYPING_REQUEST.md",
+      "sha256": "f8a57520a89c42994100f8904481f7494cc29162b536309b6ae52e6e97a2050f"
+    },
+    {
+      "path": "docs/ai/sdlc/SDLC_ARTIFACT_GOVERNANCE.md",
+      "sha256": "c5d172294d2b1a5ac6bf147173d9a6732d0115e0b2677e27aef5891e84244832"
+    },
+    {
+      "path": "docs/ai/sdlc/SDLC_GOVERNANCE.md",
+      "sha256": "95e70911ade839e9795938478e751123476fbbfb5b7c8859212cc6b623cc55ed"
+    },
+    {
+      "path": "docs/ai/sdlc/SDLC_TRACEABILITY_AND_CHANGE_CONTROL.md",
+      "sha256": "9f551fcc83b65478f7b0fab88e544fb18577efae5f5eea4f6aac4b96b798d805"
+    },
+    {
+      "path": "scripts/governance_records.py",
+      "sha256": "cc6ac94db9d0040ad80e1ea873ea275283567243ac966f678fbb9e67dff58d46"
+    },
+    {
+      "path": "scripts/sdlc_evidence.py",
+      "sha256": "1e5f2e8fefaaaeacb4e27be876e976d40022a1e038153680bef54aecec9c63a7"
+    },
+    {
+      "path": "scripts/sdlc_install.py",
+      "sha256": "426c6a9c1f373423f9ea10d390ab1ec3d976705d1d3ba47320921f45c175f816"
+    },
+    {
+      "path": "scripts/sdlc_metrics.py",
+      "sha256": "ea1372b47da0cb64650acf5415e18c8794446bd03e52563adda9fb3ae02a4c6f"
+    },
+    {
+      "path": "scripts/sdlc_onboarding.py",
+      "sha256": "3e37857899bd9806724d357fa302ffc4ecf717faad0bff04092a5667edfe3038"
+    },
+    {
+      "path": "scripts/sdlc_policy.py",
+      "sha256": "198b04a45beb4a57ce336f9d9f4450996801b10260ab901954893ecd54f258e9"
+    },
+    {
+      "path": "scripts/sdlc_regression.py",
+      "sha256": "107adecef0e9dbc63be6b489255407b02fa581bca94751629cb57cd7474bf576"
+    },
+    {
+      "path": "scripts/sdlc_upgrade.py",
+      "sha256": "a057c5fb8e74865d03313b33d046173d2c66acaa69d90c86cfe44aa12031cda9"
+    },
+    {
+      "path": "scripts/tests/fixtures/compat/project-config-1/minimal.json",
+      "sha256": "2cd96e434da279c8705d79f3d6d5e237d9a5643e1e9d2d4c3dc56146bc5ebf94"
+    },
+    {
+      "path": "scripts/tests/fixtures/compat/project-config-1/with-environments-and-pin.json",
+      "sha256": "2595dfa504f61232f2a788b1dba6d374b6f90331a306de108fbef13be33b4d1e"
+    },
+    {
+      "path": "scripts/tests/fixtures/compat/sdlc-evidence-1/attempt-2.1.json",
+      "sha256": "3935d128c259d9bb839a979d41ea51bb01ab9384926162598fa3d61beff2fc69"
+    },
+    {
+      "path": "scripts/tests/fixtures/compat/sdlc-evidence-1/attempt-2.4-context.json",
+      "sha256": "65d089d1afc3c0509d4965aecb95fd6d8c41900d1c37c539bc7fd1df0262f53f"
+    },
+    {
+      "path": "scripts/tests/fixtures/compat/sdlc-evidence-1/checkpoint.json",
+      "sha256": "c67469870bb9b4b9635e455bd4c151f33d4fc7168c6289cee4e5e562f5377a1b"
+    },
+    {
+      "path": "scripts/tests/fixtures/compat/sdlc-evidence-1/evidence-findings.json",
+      "sha256": "becc43f68da02c2d64227e8cb085c9dff3ea2035f8351af97795a742121529b3"
+    },
+    {
+      "path": "scripts/tests/fixtures/compat/sdlc-evidence-1/framework-improvement-proposal.json",
+      "sha256": "8b9605b78a069bc4c691a7d1d742c3decf42e6a29f0cf605c73d321f3a4284af"
+    },
+    {
+      "path": "scripts/tests/fixtures/compat/sdlc-evidence-1/gate-request.json",
+      "sha256": "e3c6bae8f9e985b67735364428744c34c942595f9ba6b312333c35b716e8e7a6"
+    },
+    {
+      "path": "scripts/tests/fixtures/compat/sdlc-governance-2/attempt.json",
+      "sha256": "008a83eadf65d2be01e15d858fe108edf65b9b2113dead2fcfc1bc1d8a3087a8"
+    },
+    {
+      "path": "scripts/tests/test_governance_records.py",
+      "sha256": "366d7acf306e7b5d203b9f7f1f4fbdf9b5f33483da75eb5e0cfddca3dcc2e537"
+    },
+    {
+      "path": "scripts/tests/test_sdlc_evidence.py",
+      "sha256": "710a147c964a3323fcdf72edd766fbcfa05b5d9213380f46dc51153af27c56e5"
+    },
+    {
+      "path": "scripts/tests/test_sdlc_install.py",
+      "sha256": "5abcce91a7e9edb75f2cd329a4683122290294831565c64fdd4bba3e65a73398"
+    },
+    {
+      "path": "scripts/tests/test_sdlc_metrics.py",
+      "sha256": "b3c6b60fd218f724da1105c2df85a6bb9fafa82d8a0589a59a4651d917faceab"
+    },
+    {
+      "path": "scripts/tests/test_sdlc_onboarding.py",
+      "sha256": "aa61ae2036bde46a0ad41e044e6d768b76bd9a590586d0561b732e8af215a526"
+    },
+    {
+      "path": "scripts/tests/test_sdlc_policy.py",
+      "sha256": "80233ba84f16eb5cc58de59163fc2ca2cb54a68f1f407e2a3a121d2b801fd706"
+    },
+    {
+      "path": "scripts/tests/test_sdlc_regression.py",
+      "sha256": "491a91dc94d0c9f0776db484643a598d9612d50a3c4c85e69384cb09aedefa0a"
+    },
+    {
+      "path": "scripts/tests/test_sdlc_upgrade.py",
+      "sha256": "737b292c38264c32885ccb1624c103014331cc67d723b866f1ddc862b0912a1c"
+    }
+  ]
+}

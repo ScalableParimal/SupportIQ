@@ -1,0 +1,16 @@
+{
+  "config_version": 1,
+  "project": {
+    "name": "<ProductName>",
+    "repository": "<owner>/<repository>",
+    "local_state_namespace": "<ProductName>"
+  },
+  "requirements": {
+    "source_directory": "docs\\requirement"
+  },
+  "environments": [
+    { "name": "development", "kind": "non-production" },
+    { "name": "staging", "kind": "non-production" },
+    { "name": "production", "kind": "production" }
+  ]
+}

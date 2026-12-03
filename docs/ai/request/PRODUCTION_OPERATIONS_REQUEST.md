@@ -1,0 +1,15 @@
+Read and follow `docs/ai/prompts/PRODUCTION_OPERATIONS_PROMPT.md`.
+
+Work ID and entry type: [canonical Work ID; CHANGE / NEW_PRODUCT / OPERATIONAL_INCIDENT / RETIREMENT]
+Actor role and process: [CREATOR: operational-readiness / incident-intake / post-release-review / retirement-planning / retirement-execution; or INDEPENDENT VERIFIER: operational-readiness-verification / retirement-plan-verification / retirement-verification]
+Stage-start: [explicit human stage-start or Process Initiation Approval record for this exact invocation]
+Release candidate and production deployment evidence: [identities and verification reports; or NOT APPLICABLE]
+Environments: [from docs/ai/config/sdlc-project.json]
+Incident input: [detection source, time and reporter; or NOT APPLICABLE]
+Retirement scope: [product or component; or NOT APPLICABLE]
+Executor authorization: [attributable Human record for retirement execution; or HUMAN EXECUTES / NOT APPLICABLE]
+Human decisions: [Operational Acceptance / Human Retirement Approval records; or PENDING / NOT APPLICABLE]
+Adopted product persistence root: [identity and adoption evidence]
+Prior outputs: [assessment, plan and verification report identities]
+Result: [READY FOR VERIFICATION / INCIDENT RECORDED / ROLLBACK REQUIRED / NO ACTION / IMPROVEMENT FINDING / NEW REQUIREMENT / RETIRED - PENDING VERIFICATION / PREPARED - AWAITING HUMAN EXECUTION / PASS / FINDINGS / CANNOT COMPLETE]
+Limitations and next permitted process: [state explicitly]

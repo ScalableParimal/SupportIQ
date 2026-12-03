@@ -1,0 +1,360 @@
+{
+  "policy_version": "sdlc-policy/2",
+  "authority": "Normative definitions delegated by SDLC_TRACEABILITY_AND_CHANGE_CONTROL.md sections 44, 45, 46 and 47. The three Masters and the mandatory control floor, including the explicit framework-only source-maintenance exception, prevail. A conflict stops the affected work. Tiers classify impact; section 47 separately defines the explicitly selected change route.",
+  "mandatory_floor": [
+    {"id": "F1", "control": "Human Requirement Approval before Planning against a new or changed Requirement", "source": "SDLC_GOVERNANCE.md section 21 Gate 1"},
+    {"id": "F2", "control": "Human Review Approval and Human Plan Approval before Implementation, each recorded as its own gate", "source": "SDLC_GOVERNANCE.md section 21 Gates 2 and 3"},
+    {"id": "F3", "control": "Human Acceptance before Commit or Push, and explicit attributable Commit/Push authorization", "source": "SDLC_GOVERNANCE.md sections 9, 10 and 21 Gate 4"},
+    {"id": "F4", "control": "An explicit human stage-start for every governed process invocation or exact permitted chain; section 47 separately permits an authorized framework-only DIRECT_EDIT audit loop", "source": "SDLC_ARTIFACT_GOVERNANCE.md section 4.4; Orchestrator O6; SDLC_TRACEABILITY_AND_CHANGE_CONTROL.md section 47"},
+    {"id": "F5", "control": "No product Finding-to-code shortcut; GOVERNED keeps Investigation, Corrective Decision and approval. Explicit DIRECT_EDIT permits bounded framework finding investigation/correction under section 47", "source": "SDLC_TRACEABILITY_AND_CHANGE_CONTROL.md sections 26, 39 and 47"},
+    {"id": "F6", "control": "Complete-scope Implementation Verification of every implementation change, and Implementation Review", "source": "SDLC_GOVERNANCE.md sections 7 and 8; SDLC_TRACEABILITY_AND_CHANGE_CONTROL.md section 29"},
+    {"id": "F7", "control": "No stale approval or stale verification is carried to a changed artifact", "source": "SDLC_TRACEABILITY_AND_CHANGE_CONTROL.md sections 24 and 25"},
+    {"id": "F8", "control": "GOVERNED preparer, applier, verifier and reviewer are distinct; DIRECT_EDIT retains a distinct read-only final complete auditor. Product independence is unchanged", "source": "SDLC_ARTIFACT_GOVERNANCE.md section 33; SDLC_TRACEABILITY_AND_CHANGE_CONTROL.md section 47"},
+    {"id": "F9", "control": "AI never grants, infers or substitutes a Human approval, decision or acceptance", "source": "SDLC_GOVERNANCE.md section 18"},
+    {"id": "F10", "control": "Master changes follow GOVERNED section 42 or explicitly selected framework-only DIRECT_EDIT section 47; both require a full independent Governance Audit and separate baseline adoption", "source": "SDLC_TRACEABILITY_AND_CHANGE_CONTROL.md sections 42 and 47"},
+    {"id": "F11", "control": "No production deployment without an explicit attributable Production Deployment Authorization for the exact release candidate, production environment and rollback plan; an AI actor executes a deployment only for one named environment under explicit Human authorization", "source": "SDLC_GOVERNANCE.md sections 10.3 and 21 Gate 7; SDLC_TRACEABILITY_AND_CHANGE_CONTROL.md section 45"},
+    {"id": "F12", "control": "Human Release Approval of the exact independently verified release candidate before any production deployment", "source": "SDLC_GOVERNANCE.md sections 10.2 and 21 Gate 6"},
+    {"id": "F13", "control": "A Security and Privacy Screening is recorded for every product change; a FULL result requires Architecture and Security Design with independent verification before Implementation Planning", "source": "SDLC_GOVERNANCE.md sections 4.2 and 4.5"},
+    {"id": "F14", "control": "Architecture Decision Approval when triggered, Operational Acceptance before released work is COMPLETED, and Human Retirement Approval before any retirement execution", "source": "SDLC_GOVERNANCE.md section 21 Gates 5, 8 and 9"},
+    {"id": "F15", "control": "No framework version takes effect in a product repository without explicit Human Framework Upgrade Adoption of the exact version and manifest after passing regression, compatibility and Governance Audit checks; every Work ID completes under the framework version pinned at its first attempt and is never migrated", "source": "SDLC_TRACEABILITY_AND_CHANGE_CONTROL.md section 46"}
+  ],
+  "processes": [
+    {"id": "requirement-analysis", "name": "Requirement Analysis", "kind": "process", "agent": "requirement-analysis"},
+    {"id": "requirement-analysis-verification", "name": "Requirement Analysis Verification", "kind": "verification", "agent": "requirement-analysis-verification"},
+    {"id": "gate-requirement-approval", "name": "Human Requirement Approval", "kind": "human-gate", "floor": "F1"},
+    {"id": "architecture-security-design", "name": "Architecture and Security Design", "kind": "process", "agent": "architecture-security-design", "conditions": ["asd-required"], "floor": "F13"},
+    {"id": "architecture-security-design-verification", "name": "Architecture and Security Design Verification", "kind": "verification", "agent": "architecture-security-design-verification", "conditions": ["asd-required"], "floor": "F13"},
+    {"id": "gate-architecture-decision", "name": "Architecture Decision Approval", "kind": "human-gate", "conditions": ["asd-required", "architecture-decision-required"], "floor": "F14"},
+    {"id": "implementation-planning", "name": "Implementation Planning", "kind": "process", "agent": "implementation-planning"},
+    {"id": "implementation-plan-verification", "name": "Implementation Plan Verification", "kind": "verification", "agent": "implementation-plan-verification"},
+    {"id": "gate-review-approval", "name": "Human Review Approval", "kind": "human-gate", "floor": "F2"},
+    {"id": "gate-plan-approval", "name": "Human Plan Approval", "kind": "human-gate", "floor": "F2"},
+    {"id": "implementation", "name": "Implementation", "kind": "process", "agent": "implementation"},
+    {"id": "implementation-verification", "name": "Implementation Verification", "kind": "verification", "agent": "implementation-verification", "floor": "F6"},
+    {"id": "implementation-review", "name": "Implementation Review", "kind": "verification", "agent": "implementation-review", "floor": "F6"},
+    {"id": "gate-human-acceptance", "name": "Human Acceptance", "kind": "human-gate", "floor": "F3"},
+    {"id": "commit-push", "name": "Commit / Push", "kind": "human-gate", "floor": "F3"},
+    {"id": "release-readiness", "name": "Release Readiness Assessment", "kind": "process", "agent": "release-deployment", "conditions": ["release-required"]},
+    {"id": "release-readiness-verification", "name": "Release Readiness Verification", "kind": "verification", "agent": "release-deployment-verification", "conditions": ["release-required"]},
+    {"id": "gate-release-approval", "name": "Human Release Approval", "kind": "human-gate", "conditions": ["release-required"], "floor": "F12"},
+    {"id": "deployment", "name": "Non-production Deployment", "kind": "process", "agent": "release-deployment", "conditions": ["release-required", "non-production-environment"], "no_chain": true, "repeatable": "once per configured non-production environment, in promotion order"},
+    {"id": "deployment-verification", "name": "Non-production Deployment Verification", "kind": "verification", "agent": "release-deployment-verification", "conditions": ["release-required", "non-production-environment"], "repeatable": "after each non-production deployment"},
+    {"id": "gate-production-authorization", "name": "Production Deployment Authorization", "kind": "human-gate", "conditions": ["release-required"], "floor": "F11"},
+    {"id": "production-deployment", "name": "Production Deployment", "kind": "process", "agent": "release-deployment", "conditions": ["release-required"], "no_chain": true, "floor": "F11"},
+    {"id": "production-deployment-verification", "name": "Production Deployment Verification", "kind": "verification", "agent": "release-deployment-verification", "conditions": ["release-required"]},
+    {"id": "operational-readiness", "name": "Operational Readiness and Handover", "kind": "process", "agent": "production-operations", "conditions": ["release-required"]},
+    {"id": "operational-readiness-verification", "name": "Operational Readiness Verification", "kind": "verification", "agent": "production-operations-verification", "conditions": ["release-required"]},
+    {"id": "gate-operational-acceptance", "name": "Operational Acceptance", "kind": "human-gate", "conditions": ["release-required"], "floor": "F14"},
+    {"id": "rollback", "name": "Rollback", "kind": "process", "agent": "release-deployment", "no_chain": true, "floor": "F11"},
+    {"id": "rollback-verification", "name": "Rollback Verification", "kind": "verification", "agent": "release-deployment-verification"},
+    {"id": "incident-intake", "name": "Incident Intake", "kind": "process", "agent": "production-operations"},
+    {"id": "post-release-review", "name": "Post-release Review", "kind": "process", "agent": "production-operations"},
+    {"id": "retirement-planning", "name": "Retirement Planning", "kind": "process", "agent": "production-operations"},
+    {"id": "retirement-plan-verification", "name": "Retirement Plan Verification", "kind": "verification", "agent": "production-operations-verification"},
+    {"id": "gate-retirement-approval", "name": "Human Retirement Approval", "kind": "human-gate", "floor": "F14"},
+    {"id": "retirement-execution", "name": "Retirement Execution", "kind": "process", "agent": "production-operations", "no_chain": true, "floor": "F14"},
+    {"id": "retirement-verification", "name": "Retirement Verification", "kind": "verification", "agent": "production-operations-verification"},
+    {"id": "finding-investigation", "name": "Finding Investigation", "kind": "corrective", "agent": "finding-investigation"},
+    {"id": "corrective-change-decision", "name": "Corrective Change Decision & Plan Update", "kind": "corrective", "agent": "corrective-change-decision"},
+    {"id": "requirement-update", "name": "Requirement Update", "kind": "corrective", "agent": "requirement-update"}
+  ],
+  "conditions": {
+    "asd-required": "New product, a change to architecture or a trust boundary, or a Security and Privacy Screening result of FULL",
+    "architecture-decision-required": "Architecture and Security Design changes the architecture baseline, records a new or superseding ADR, or leaves a security or privacy risk that needs Human acceptance",
+    "release-required": "The change will reach a deployed environment. False only when the Human explicitly records NO RELEASE NEEDED for the Work ID (for example documentation-only or tooling-only work)",
+    "non-production-environment": "The project configuration (docs/ai/config/sdlc-project.json environments) defines at least one non-production environment"
+  },
+  "lifecycle_order": [
+    "requirement-analysis", "requirement-analysis-verification", "gate-requirement-approval",
+    "architecture-security-design", "architecture-security-design-verification", "gate-architecture-decision",
+    "implementation-planning", "implementation-plan-verification", "gate-review-approval", "gate-plan-approval",
+    "implementation", "implementation-verification", "implementation-review", "gate-human-acceptance", "commit-push",
+    "release-readiness", "release-readiness-verification", "gate-release-approval",
+    "deployment", "deployment-verification", "gate-production-authorization", "production-deployment", "production-deployment-verification",
+    "operational-readiness", "operational-readiness-verification", "gate-operational-acceptance"
+  ],
+  "retirement_order": [
+    "retirement-planning", "retirement-plan-verification", "gate-retirement-approval", "retirement-execution", "retirement-verification"
+  ],
+  "entry_types": {
+    "NEW_PRODUCT": {
+      "description": "First development of a product or a new product component. An architecture baseline is mandatory.",
+      "start": "requirement-analysis",
+      "implied_conditions": ["asd-required"],
+      "allowed_profiles": ["STANDARD"]
+    },
+    "CHANGE": {
+      "description": "Any change to an existing product, released or not. Stages follow the confirmed profile; conditional stages follow the recorded conditions.",
+      "start": "profile",
+      "implied_conditions": [],
+      "allowed_profiles": ["STANDARD", "STREAMLINED", "MINIMAL"]
+    },
+    "OPERATIONAL_INCIDENT": {
+      "description": "A production incident, alert, defect report or failed deployment. It is recorded by Incident Intake and enters the Finding route; any correction continues as a CHANGE.",
+      "start": "incident-intake",
+      "sequence": ["incident-intake"],
+      "continues_as": "CHANGE",
+      "implied_conditions": ["release-required"],
+      "allowed_profiles": ["STANDARD", "STREAMLINED"]
+    },
+    "RETIREMENT": {
+      "description": "Decommissioning of a released product, component or feature, including data retention and deletion.",
+      "start": "retirement-planning",
+      "sequence": ["retirement-planning", "retirement-plan-verification", "gate-retirement-approval", "retirement-execution", "retirement-verification"],
+      "implied_conditions": [],
+      "allowed_profiles": ["STANDARD"]
+    }
+  },
+  "security_privacy_screening": {
+    "recorded_by": "Requirement Analysis for every product change; the Implementation Plan for a MINIMAL change",
+    "results": {
+      "NONE": "No security- or privacy-relevant element is touched; record a one-line reason",
+      "LIGHT": "Security- or privacy-relevant but within existing approved controls; list the controls and how Implementation Verification will check them",
+      "FULL": "Requires Architecture and Security Design (threat model and privacy impact assessment)"
+    },
+    "full_when_any": [
+      "new or changed authentication, authorization, session or identity handling",
+      "new or changed processing of personal, regulated or sensitive data, including new purposes, recipients or retention",
+      "new external exposure: public endpoint, integration, third-party service or data transfer",
+      "new or changed secrets, cryptography or key management",
+      "new component, trust boundary or deployment topology",
+      "the Human requests FULL"
+    ],
+    "doubt": "Choose FULL"
+  },
+  "deployment": {
+    "environments_source": "docs/ai/config/sdlc-project.json environments; a product without configured environments states its release target in the Release Readiness Assessment",
+    "executor": "The Human executes, or explicitly authorizes the release-deployment actor to run the documented commands for one named environment and one release candidate",
+    "production": "Always requires Production Deployment Authorization (F11) after Human Release Approval (F12)",
+    "rollback": "The approved rollback plan names its triggers. Production Deployment Authorization also authorizes executing that rollback plan for that deployment unless the Human withholds it; any other rollback needs a separate explicit Human authorization. Every rollback is verified and raises a Finding.",
+    "secrets": "No actor records secret values; only references to the configured secret store"
+  },
+  "completion": {
+    "released": "gate-operational-acceptance",
+    "no_release": "commit-push",
+    "retirement": "retirement-verification",
+    "rule": "A product Work ID is COMPLETED at Operational Acceptance. When the Human has recorded NO RELEASE NEEDED it is COMPLETED at Commit / Push. Unresolved findings, open incidents caused by the change and pending rollback prevent COMPLETED."
+  },
+  "transitions": [
+    {"from": "deployment-verification", "outcome": "ROLLBACK REQUIRED", "to": "rollback"},
+    {"from": "production-deployment-verification", "outcome": "ROLLBACK REQUIRED", "to": "rollback"},
+    {"from": "rollback", "outcome": "COMPLETED", "to": "rollback-verification"},
+    {"from": "rollback-verification", "outcome": "PASS", "to": "finding-investigation"},
+    {"from": "incident-intake", "outcome": "INCIDENT RECORDED", "to": "finding-investigation"},
+    {"from": "incident-intake", "outcome": "ROLLBACK REQUIRED", "to": "rollback"},
+    {"from": "post-release-review", "outcome": "IMPROVEMENT FINDING", "to": "finding-investigation"},
+    {"from": "post-release-review", "outcome": "NEW REQUIREMENT", "to": "requirement-analysis"},
+    {"from": "*verification", "outcome": "FINDINGS", "to": "finding-investigation"},
+    {"from": "finding-investigation", "outcome": "FINDING CONFIRMED", "to": "corrective-change-decision"},
+    {"from": "finding-investigation", "outcome": "CORRECTIVE DIRECTION IDENTIFIED", "to": "corrective-change-decision"},
+    {"from": "finding-investigation", "outcome": "FINDING REJECTED", "to": "RETURN"},
+    {"from": "finding-investigation", "outcome": "EVIDENCE REQUIRED", "to": "STOP"},
+    {"from": "corrective-change-decision", "outcome": "REQUIREMENT CHANGE", "to": "requirement-update"},
+    {"from": "corrective-change-decision", "outcome": "PLAN CHANGE", "to": "implementation-plan-verification"},
+    {"from": "corrective-change-decision", "outcome": "IMPLEMENTATION CORRECTION", "to": "implementation"},
+    {"from": "requirement-update", "outcome": "COMPLETED", "to": "requirement-analysis-verification"},
+    {"from": "*", "outcome": "FAILED", "to": "STOP"},
+    {"from": "*", "outcome": "UNKNOWN", "to": "STOP"}
+  ],
+  "profiles": {
+    "STANDARD": {
+      "description": "Default. Full artifacts and one stage-start per invocation.",
+      "entry": "requirement-analysis",
+      "sequence": [
+        "requirement-analysis", "requirement-analysis-verification", "gate-requirement-approval",
+        "architecture-security-design", "architecture-security-design-verification", "gate-architecture-decision",
+        "implementation-planning", "implementation-plan-verification", "gate-review-approval", "gate-plan-approval",
+        "implementation", "implementation-verification", "implementation-review", "gate-human-acceptance", "commit-push",
+        "release-readiness", "release-readiness-verification", "gate-release-approval",
+        "deployment", "deployment-verification", "gate-production-authorization", "production-deployment", "production-deployment-verification",
+        "operational-readiness", "operational-readiness-verification", "gate-operational-acceptance"
+      ],
+      "levers": ["evidence_reuse"]
+    },
+    "STREAMLINED": {
+      "description": "Small change with no escalation trigger. Same stages and gates as STANDARD with lighter artifacts and fewer pauses.",
+      "entry": "requirement-analysis",
+      "sequence": [
+        "requirement-analysis", "requirement-analysis-verification", "gate-requirement-approval",
+        "architecture-security-design", "architecture-security-design-verification", "gate-architecture-decision",
+        "implementation-planning", "implementation-plan-verification", "gate-review-approval", "gate-plan-approval",
+        "implementation", "implementation-verification", "implementation-review", "gate-human-acceptance", "commit-push",
+        "release-readiness", "release-readiness-verification", "gate-release-approval",
+        "deployment", "deployment-verification", "gate-production-authorization", "production-deployment", "production-deployment-verification",
+        "operational-readiness", "operational-readiness-verification", "gate-operational-acceptance"
+      ],
+      "levers": ["short_form", "chained_start", "single_plan_decision", "evidence_reuse"]
+    },
+    "MINIMAL": {
+      "description": "Documentation-only or test-only change that traces to an existing current approved Requirement and changes no product behavior, Requirement, interface or data. Requirement stages are not repeated because the Requirement does not change (Traceability section 34); the Plan records the Security and Privacy Screening (F13).",
+      "entry": "implementation-planning",
+      "requires_current_approved_requirement": true,
+      "sequence": [
+        "implementation-planning", "implementation-plan-verification", "gate-review-approval", "gate-plan-approval",
+        "implementation", "implementation-verification", "implementation-review", "gate-human-acceptance", "commit-push",
+        "release-readiness", "release-readiness-verification", "gate-release-approval",
+        "deployment", "deployment-verification", "gate-production-authorization", "production-deployment", "production-deployment-verification",
+        "operational-readiness", "operational-readiness-verification", "gate-operational-acceptance"
+      ],
+      "levers": ["short_form", "chained_start", "single_plan_decision", "evidence_reuse"]
+    }
+  },
+  "profile_rank": ["MINIMAL", "STREAMLINED", "STANDARD"],
+  "profile_selection": {
+    "proposed_by": "The responsible AI actor, with the classify evidence",
+    "confirmed_by": "Human, by an explicit attributable confirmation recorded in the attempt",
+    "default_when_unconfirmed": "STANDARD",
+    "escalation": "Automatic and immediate when any escalation trigger appears, at any stage; work stops at the next safe boundary and continues under the higher profile",
+    "downgrade": "Only by an explicit Human decision; never automatic",
+    "doubt": "Choose the higher profile"
+  },
+  "classification": {
+    "documentation_patterns": ["*.md", "*.rst", "*.txt", "docs/**", "**/docs/**", "**/*.md"],
+    "test_patterns": ["tests/**", "**/tests/**", "test/**", "**/test/**", "**/__tests__/**", "test_*.py", "**/test_*.py", "**/*_test.py", "**/*_test.go", "**/*.test.*", "**/*.spec.*", "**/*Tests.cs", "**/*Test.java"],
+    "streamlined_max_changed_files": 10,
+    "escalation_triggers": [
+      {"id": "security", "description": "Authentication, authorization, secrets, cryptography or security controls", "patterns": ["**/auth/**", "**/*auth*", "**/security/**", "**/*secret*", "**/*crypt*"]},
+      {"id": "data", "description": "Data model, schema, migration or persisted data format", "patterns": ["**/migrations/**", "**/*.sql", "**/*schema*", "**/models/**"]},
+      {"id": "interface", "description": "External API, contract or public interface change", "patterns": ["**/*.proto", "**/openapi*", "**/swagger*", "**/api/**"]},
+      {"id": "dependency", "description": "Dependency added, removed or upgraded", "patterns": ["package.json", "**/package.json", "package-lock.json", "**/package-lock.json", "requirements*.txt", "**/requirements*.txt", "pyproject.toml", "**/pyproject.toml", "**/*.csproj", "go.mod", "**/go.mod", "pom.xml", "**/pom.xml", "**/build.gradle*"]},
+      {"id": "infrastructure", "description": "CI, deployment or infrastructure configuration", "patterns": [".github/workflows/**", "Dockerfile", "**/Dockerfile", "**/*.bicep", "**/*.tf", "infra/**", "**/infra/**", "*.yaml", "*.yml", "**/*.yaml", "**/*.yml"]},
+      {"id": "sensitive-data", "description": "Personal, regulated or sensitive data handling (declared by the actor)", "patterns": []},
+      {"id": "architecture-change", "description": "Architecture, component boundary or trust boundary change, or a FULL Security and Privacy Screening (declared by the actor)", "patterns": []},
+      {"id": "production-impact", "description": "Change to deployment, rollback, monitoring, availability or operational behavior (declared by the actor)", "patterns": []},
+      {"id": "requirement-change", "description": "The change alters an approved Requirement (declared by the actor)", "patterns": []},
+      {"id": "open-severe-finding", "description": "An unresolved Critical or High finding affects the change (declared by the actor)", "patterns": []},
+      {"id": "size", "description": "More changed files than streamlined_max_changed_files", "patterns": []},
+      {"id": "human-request", "description": "The Human requests STANDARD (declared by the actor)", "patterns": []}
+    ]
+  },
+  "levers": {
+    "short_form": "Keep every mandatory section heading, field, trace link, finding and verification result of the process artifact. A section with no content states Not applicable with a one-line reason. Omit optional narrative and repeated context. A process Guideline may define a stricter short form.",
+    "chained_start": "One explicit human stage-start may name an exact ordered chain of consecutive processes from the profile sequence. See chained_start.",
+    "single_plan_decision": "One attributable human message may give both Human Review Approval and Human Plan Approval when it states each decision explicitly for the exact Plan version. Each gate is recorded separately; silence or one generic 'yes' does not satisfy both.",
+    "evidence_reuse": "CURRENT evidence (docs/ai/contracts/SDLC_EVIDENCE_V1.md) may be inherited instead of re-collected. Verification, review and approval are never inherited."
+  },
+  "chained_start": {
+    "allowed_profiles": ["STREAMLINED", "MINIMAL"],
+    "max_length": 3,
+    "rules": [
+      "The response names the exact Work ID, profile, Requirement and Plan versions, and the ordered process list.",
+      "Processes must be consecutive in the profile sequence and none may be a human gate; a chain ends before the next human gate.",
+      "A process marked no_chain (deployment, production deployment, rollback and retirement execution) is never part of a chain.",
+      "The chain stops at the first non-passing outcome, finding, human decision, state or fingerprint mismatch, profile escalation or interruption.",
+      "A retry, re-entry or continuation after a stop requires a fresh stage-start.",
+      "Each process in the chain keeps its own attempt and result records, referencing the one chained stage-start."
+    ]
+  },
+  "investigation_triage": {
+    "TRIVIAL": {
+      "criteria": "One evident cause confirmed by direct source inspection, one artifact location, severity Low or Medium, no security, data or interface impact, and no Human decision required",
+      "report": "short-form",
+      "next": "corrective-change-decision"
+    },
+    "STANDARD": {
+      "criteria": "Any finding that is neither TRIVIAL nor COMPLEX",
+      "report": "full",
+      "next": "corrective-change-decision"
+    },
+    "COMPLEX": {
+      "criteria": "Multiple root causes or artifacts, cross-stage impact, security, data or interface impact, severity Critical or High, uncertain evidence, or a Human decision required",
+      "report": "full with cross-stage impact analysis",
+      "next": "corrective-change-decision",
+      "recommend_profile": "STANDARD"
+    },
+    "rules": [
+      "Triage is recorded beside, and never replaces, the finding classification and investigation outcome.",
+      "Any doubt selects the higher tier; triage never routes a finding directly to a code change."
+    ]
+  },
+  "amendment_tiers": {
+    "T0": {
+      "name": "Editorial",
+      "criteria": "Non-Master governance artifact; typo, formatting, link or broken-reference correction, or wording that changes no obligation, authority, gate, scope, outcome, record format or transition",
+      "route": ["exact-human-approval", "application", "independent-combined-check", "scoped-audit"]
+    },
+    "T1": {
+      "name": "Normative non-Master",
+      "criteria": "Any other change to a non-Master governance artifact, including this policy file, contracts, orchestrator modules and governance scripts",
+      "route": ["exact-human-approval", "application", "independent-verification", "independent-review", "scoped-audit"]
+    },
+    "T2": {
+      "name": "Master",
+      "criteria": "Any change to the three Master files or to a mandatory floor control",
+      "route": ["exact-human-approval", "application", "independent-verification", "independent-review", "full-audit", "baseline-adoption"]
+    },
+    "master_paths": [
+      "docs/ai/sdlc/SDLC_GOVERNANCE.md",
+      "docs/ai/sdlc/SDLC_ARTIFACT_GOVERNANCE.md",
+      "docs/ai/sdlc/SDLC_TRACEABILITY_AND_CHANGE_CONTROL.md"
+    ],
+    "governance_patterns": [
+      "docs/ai/sdlc/*.md", "docs/ai/guidelines/*.md", "docs/ai/prompts/*.md", "docs/ai/request/*.md",
+      "docs/ai/contracts/*.md", "docs/ai/policy/*", "docs/ai/orchestrator/*.md",
+      ".github/agents/*.agent.md", ".github/skills/*/SKILL.md",
+      ".github/instructions/framework-maintenance.instructions.md",
+      "scripts/governance_records.py", "scripts/sdlc_onboarding.py", "scripts/sdlc_evidence.py", "scripts/sdlc_policy.py", "scripts/sdlc_install.py",
+      "scripts/sdlc_upgrade.py", "scripts/sdlc_regression.py", "scripts/sdlc_metrics.py", "scripts/tests/*.py", "scripts/tests/fixtures/**",
+      "docs/ai/*.md", "docs/ai/FRAMEWORK_MANIFEST.json", "docs/ai/config/sdlc-project.template.json", ".github/workflows/sdlc-framework-checks.yml"
+    ],
+    "rules": [
+      "The proposer declares the tier; the independent checker confirms it, and any normative effect escalates the change and stops it.",
+      "A change spanning several tiers takes the highest tier.",
+      "A scoped audit covers the changed artifacts, every mechanism group and core artifact that references them, repository-wide reference integrity and 'sdlc_policy.py validate'; it passes only as SCOPED CONSISTENT with every count zero.",
+      "Every Master-baseline adoption still requires a full Governance Audit, which covers all scoped-audited changes since the previous full Audit."
+    ]
+  },
+  "framework_change_routes": {
+    "selection": "explicit-human-per-request",
+    "scope": "framework-only",
+    "product_changes": false,
+    "DIRECT_EDIT": {
+      "route": ["source-investigation", "direct-edit", "tests-and-regression", "full-audit", "baseline-adoption"],
+      "intermediate_records_required": false,
+      "bootstrap_before_edit": false,
+      "audit_independent": true,
+      "audit_result": "CONSISTENT",
+      "audit_findings": "direct-correct-and-full-reaudit",
+      "audit_authorization_required": true,
+      "activation": "explicit-human-adoption",
+      "in_flight_work": "preserve-pins"
+    },
+    "GOVERNED": {"route": ["finding-or-enhancement-investigation", "corrective-change-decision", "tier-route"]}
+  },
+  "framework_evolution": {
+    "authority": "SDLC_TRACEABILITY_AND_CHANGE_CONTROL.md section 46",
+    "versioning": {
+      "scheme": "semver",
+      "classes": {
+        "MAJOR": "A product repository must act before using the version: a removed or renamed process, agent, gate, record field or command; a record schema or config_version that is no longer read; or a new mandatory project configuration value",
+        "MINOR": "A backward-compatible new capability, process, optional field or normative change that needs no product action, including every T1 and T2 change that is not MAJOR",
+        "PATCH": "A T0 editorial change or a tooling defect fix that keeps every output contract"
+      },
+      "tier_minimum": {"T0": "PATCH", "T1": "MINOR", "T2": "MINOR"},
+      "changelog": "docs/ai/CHANGELOG.md",
+      "manifest": "docs/ai/FRAMEWORK_MANIFEST.json",
+      "release_checks": ["sdlc_regression.py run passes", "CHANGELOG entry for the exact version", "manifest regenerated for the exact version"]
+    },
+    "compatibility": {
+      "window": "current-and-previous-major",
+      "outside_window": "Read-only historical: preserved, never rewritten or migrated; currency is UNVERIFIABLE where it cannot be established"
+    },
+    "pinning": {
+      "config_field": "framework",
+      "work_id_field": "payload.framework of the Work ID's first attempt record: version, manifest_sha256 and commit",
+      "rule": "A Work ID completes under the framework version pinned at its first attempt. A newly adopted version applies only to Work IDs whose first attempt is created after the Human Framework Upgrade Adoption. In-flight Work IDs are never migrated and never mix framework revisions.",
+      "unrecorded": "A Work ID without a recorded pin is pinned to the framework manifest in force at the commit that added its first record; when that cannot be established, a Human decision is required before its next stage",
+      "mismatch": "When the installed framework differs from the pin, the actor uses the pinned definitions resolved from the pinned commit and verified against the pinned manifest; when that fails, stop and obtain a Human recovery decision"
+    },
+    "upgrade_route": ["upgrade-plan", "gate-framework-upgrade-approval", "separate-upgrade-change-set", "regression-and-compatibility-check", "governance-audit", "gate-framework-upgrade-adoption"],
+    "upgrade_audit": {"masters_changed": "full-audit and Master-baseline adoption under section 42", "masters_unchanged": "scoped-audit"},
+    "metrics": {"advisory": true, "gate": false, "per_person": false},
+    "feedback": {
+      "process": "Framework Improvement Feedback",
+      "kind": "framework-improvement-proposal",
+      "blocks_product_work": false,
+      "triage": "Propose an amendment tier and minimum version class; the Human decides ACCEPT, DEFER or REJECT. Accepted proposals offer DIRECT_EDIT or GOVERNED under section 47; a direct Human maintenance request needs no formal feedback record",
+      "decisions": ["ACCEPT", "DEFER", "REJECT"]
+    }
+  }
+}
