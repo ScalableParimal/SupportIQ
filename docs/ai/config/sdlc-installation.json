@@ -1,9 +1,9 @@
 {
-  "manifest_sha256": "8fbeabe105a18ac0494cb0516fae8e3e6d0fe62274666eb83e1a3538027b2399",
+  "manifest_sha256": "f69968cdd818fc9fd0941f3cd877fb6452c96f6c5867bb22a514132d7d291c21",
   "mode": "repository-local-copy",
   "preserved_paths": [],
   "product_repository": "ScalableParimal/SupportIQ",
   "schema": "sdlc-installation/1",
-  "source_commit": "7d1ee3b7e4b616c5333d3226c16d26d6d8a58262",
+  "source_commit": "0b44f177f25c08ce2c4016aece785a713cc9966c",
   "source_repository": "ScalableParimal/SDLC-Framework"
 }

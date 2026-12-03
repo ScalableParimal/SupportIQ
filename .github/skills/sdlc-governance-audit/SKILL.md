@@ -307,6 +307,18 @@ Do not audit only recently modified documents.
 
 The audit must cover the complete defined scope.
 
+### 5.1 Incremental coverage and checkpoints
+
+Maintain a coverage ledger for all 52 core artifacts and the 14 separately reported mechanism groups. Path presence and fingerprints establish source identity only; they do not count as content assessment. Build or update the inventory alongside the audit, and do not stop after preflight or inventory while substantive checks remain possible.
+
+Work through bounded units in the required audit order. For each artifact or mechanism group, inspect its relevant content, perform the applicable checks, and record the outcome with evidence before marking it assessed. Keep core-artifact and mechanism-group counts separate. A non-invoked process may have runtime evidence marked not applicable only where the mechanism criteria allow it; its definitions still require assessment.
+
+At each meaningful safe boundary, publish a checkpoint under section 4 and the section 30.1 contract. Record the last confirmed boundary, completed coverage and its source fingerprints/evidence references, unfinished units, observed blockers, and the next specific action. A checkpoint records progress; it is not a pass, terminal result, or substitute for the complete report.
+
+When continuing an interrupted attempt, validate its latest checkpoint, authorization, repository state, source fingerprints, evidence, and liveness under section 30.1. Resume from the last confirmed boundary, reassessing any changed or no-longer-current inputs. Do not infer completion from an inventory, an earlier checkpoint, or a retained result that does not apply to the current source state.
+
+Before publishing the final report and result, reconcile the ledger against the complete scope: all 52 core artifacts must have content assessments, all 14 mechanism groups must have assessed outcomes, and every completion criterion in section 26 must be satisfied. If the Audit cannot complete, report `CANNOT COMPLETE AUDIT` and give the evidence-based stopping reason, last confirmed boundary, exact remaining work, and any observed authorization, access, tool, interruption, or publication failure. If no external blocker was observed, state that the work was not completed and its cause is undetermined; do not attribute it to context, time, or runtime limits without evidence.
+
 ---
 
 # 6. Audit Principles

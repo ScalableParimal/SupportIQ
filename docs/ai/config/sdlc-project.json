@@ -9,7 +9,7 @@
     "source_directory": "docs\\requirement"
   },
   "framework": {
-    "version": "2.4.0",
-    "manifest_sha256": "0974e68909f7b498e5c2c506dd95c4b16ed810c89bf86ff399a5937edd177cc9"
+    "version": "3.3.0",
+    "manifest_sha256": "f69968cdd818fc9fd0941f3cd877fb6452c96f6c5867bb22a514132d7d291c21"
   }
 }

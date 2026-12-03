@@ -347,25 +347,29 @@ The updated requirement becomes the new source of truth only after human approva
 
 Human approval is required at these points:
 
-### Gate 1 — Requirement Approval
+### Gate 1 — Human Requirement Approval
 
 Human approves the updated/final requirement after Requirement Analysis Verification has been completed and all material verification findings, ambiguities, conflicts, and required decisions have been resolved.
 
 Only after this approval does the finalized requirement become the approved source of truth for implementation planning.
 
-### Gate 2 — Implementation Plan Approval
+### Gate 2 — Human Review Approval
 
 A separate implementation plan is created from the approved requirement.
 
 The implementation plan must be independently verified before human approval.
 
-After complete verification and resolution of required findings and decisions, Human Review Approval is required; it authorizes only progression to separate Human Plan Approval. Human approves the implementation plan through that separate Human Plan Approval before implementation begins.
+After complete verification and resolution of required findings and decisions, Human Review Approval is required. It authorizes only progression to separate Human Plan Approval.
 
-### Gate 3 — Implementation Acceptance
+### Gate 3 — Human Plan Approval
+
+After Human Review Approval, the Human approves the independently verified implementation plan through the separate Human Plan Approval before implementation begins.
+
+### Gate 4 — Human Acceptance
 
 Implementation proceeds only from the approved requirement and approved implementation plan.
 
-After implementation verification and implementation review are completed, human acceptance is required before the implementation is considered accepted.
+After implementation verification and implementation review are completed, Human Acceptance is required before the implementation is considered accepted.
 
 The AI must not treat analysis output, verification output, recommendations, or implementation review results as human approval.
 

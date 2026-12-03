@@ -1,9 +1,9 @@
 {
   "schema": "sdlc-framework-manifest/1",
-  "framework_version": "3.1.0",
+  "framework_version": "3.3.0",
   "compatibility": {
     "class": "MINOR",
-    "upgrade_from": "3.0.0",
+    "upgrade_from": "3.1.0",
     "breaking_changes": [],
     "supported_schemas": {
       "framework-manifest": [
@@ -239,7 +239,7 @@
     },
     {
       "path": ".github/skills/sdlc-governance-audit/SKILL.md",
-      "sha256": "a4c477eab8f5e06d08eeebd347cbda9af238a03fefd277e697f3159270cab33b"
+      "sha256": "896186a36fcc657dbfbd4b7ee19829942569e4cb1c9cc48e87a7b1390b76d0ce"
     },
     {
       "path": ".github/skills/ui-prototyping-creator/SKILL.md",
@@ -255,7 +255,7 @@
     },
     {
       "path": "docs/ai/CHANGELOG.md",
-      "sha256": "f44c3909a212bc15c86b4b6292cd88f5e76f960f6a1fc175817c671f899b157a"
+      "sha256": "89afc0bf2ddca5087c55733a0f28fa8361f84cc63521de29ffba9fe987d4523f"
     },
     {
       "path": "docs/ai/INSTALL.md",
@@ -351,7 +351,7 @@
     },
     {
       "path": "docs/ai/guidelines/REQUIREMENT_ANALYSIS_GUIDELINES.md",
-      "sha256": "ae034136aaa8620199413ac046f7514c2eea1fd285d4bb20b34def907923a2c8"
+      "sha256": "79343358516e0e7b9008a2465b3495a14e32dc4793c11a2c748991668b2f6994"
     },
     {
       "path": "docs/ai/guidelines/REQUIREMENT_ANALYSIS_VERIFICATION_GUIDELINES.md",

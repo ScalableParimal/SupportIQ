@@ -8,6 +8,36 @@ Every framework version has one entry. The version follows semantic versioning a
 
 Each entry states its class, the oldest version from which a direct upgrade is supported, any breaking changes (separated by `;`) and migration notes. `python scripts/sdlc_onboarding.py manifest --write --framework-version <version>` refuses to write a manifest without a matching entry. A version label or changelog entry never approves, verifies or adopts anything.
 
+## [3.3.0] - 2026-12-03
+
+- Class: MINOR
+- Upgrade from: 3.1.0
+- Breaking changes: none
+
+### Improved
+
+- Added incremental Governance Audit coverage tracking, safe-boundary checkpoints, and evidence-based incomplete-audit reporting without reducing required coverage.
+
+### Migration notes
+
+- Candidate source only; a complete independent Governance Audit and separate baseline/product adoption remain pending.
+- No product configuration, framework pin, Work ID or process record is changed.
+
+## [3.2.0] - 2026-12-03
+
+- Class: MINOR
+- Upgrade from: 3.1.0
+- Breaking changes: none
+
+### Corrected
+
+- Aligned Requirement Analysis Human Approval Gate names and sequence with Master `SDLC_GOVERNANCE.md` section 21 by distinguishing Human Review Approval (Gate 2), Human Plan Approval (Gate 3) and Human Acceptance (Gate 4).
+
+### Migration notes
+
+- Candidate source only; complete independent Governance Audit and separate baseline/product adoption are pending.
+- No product configuration, framework pin, Work ID or process record is changed.
+
 ## [3.1.0] - 2026-12-03
 
 - Class: MINOR
